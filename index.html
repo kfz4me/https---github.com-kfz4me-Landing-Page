@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11142a">
+  <meta name="description" content="Programm und Erinnerungsservice für den Tag der digitalen Bildung am 17. Februar 2027.">
+  <title>Tag der digitalen Bildung 2027</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f4ff;
+      --muted: #b6b7cd;
+      --surface: #1b1e38;
+      --surface-raised: #222541;
+      --line: rgba(215, 216, 255, .13);
+      --accent: #c3ff71;
+      --violet: #a79bff;
+      --cyan: #80e9e2;
+      --page: #11142a;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 1%, rgba(108, 91, 220, .2), transparent 34rem),
+        radial-gradient(ellipse at 0% 40%, rgba(55, 169, 174, .09), transparent 34rem),
+        var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: .92rem;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #17200c;
+      font-size: 1.08rem;
+    }
+
+    .topbar nav { display: flex; gap: 25px; }
+    .topbar nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .topbar nav a:hover { color: var(--ink); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, .75fr);
+      gap: 60px;
+      align-items: center;
+      padding-block: 92px 84px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 20px 0 18px;
+      font-size: clamp(2.7rem, 6vw, 5.3rem);
+      line-height: .99;
+      letter-spacing: -.065em;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #17200c;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #d3ff9a; }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: rgba(255, 255, 255, .06); }
+
+    .date-card {
+      position: relative;
+      overflow: hidden;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(167, 155, 255, .16), rgba(34, 37, 65, .88) 65%);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .22);
+    }
+
+    .date-card::after {
+      position: absolute;
+      right: -37px;
+      bottom: -72px;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(195, 255, 113, .32);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(195, 255, 113, .035), 0 0 0 45px rgba(195, 255, 113, .025);
+      content: "";
+    }
+
+    .date-label { color: var(--muted); font-size: .83rem; }
+    .date-number { margin: 3px 0; font-size: 3.8rem; font-weight: 800; letter-spacing: -.07em; line-height: 1.1; }
+    .date-month { color: var(--accent); font-weight: 750; }
+    .date-meta { display: grid; gap: 10px; margin-top: 24px; color: var(--muted); font-size: .9rem; }
+    .date-meta span { display: flex; align-items: center; gap: 9px; }
+
+    .section { padding-block: 56px 76px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+
+    .section-heading h2 {
+      margin: 8px 0 0;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+
+    .section-heading p { max-width: 410px; margin: 0; color: var(--muted); font-size: .93rem; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .search-wrap { position: relative; width: min(100%, 360px); }
+    .search-icon { position: absolute; top: 50%; left: 15px; color: var(--muted); transform: translateY(-50%); }
+
+    .search {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px 10px 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(27, 30, 56, .8);
+      color: var(--ink);
+    }
+
+    .search:focus, .email-input:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(167, 155, 255, .16); }
+    .result-count { color: var(--muted); font-size: .88rem; }
+
+    .track {
+      margin-top: 27px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(27, 30, 56, .55);
+    }
+
+    .track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 21px 24px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(167, 155, 255, .1), transparent 70%);
+    }
+
+    .track-title { display: flex; align-items: center; gap: 13px; }
+    .track-number {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(167, 155, 255, .16);
+      color: var(--violet);
+      font-weight: 800;
+    }
+
+    .track-header h3 { margin: 0; font-size: 1.12rem; }
+    .track-header p { margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
+    .track-time { color: var(--accent); font-size: .92rem; font-weight: 750; white-space: nowrap; }
+
+    .talk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; padding: 17px; }
+
+    .talk-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .talk-card:hover { transform: translateY(-2px); border-color: rgba(167, 155, 255, .46); }
+    .talk-card h4 { margin: 0 0 12px; font-size: 1.04rem; line-height: 1.35; letter-spacing: -.015em; }
+    .audience { width: fit-content; margin-bottom: 12px; padding: 4px 9px; border-radius: 99px; background: rgba(128, 233, 226, .1); color: var(--cyan); font-size: .74rem; font-weight: 700; }
+    .talk-description { flex: 1; margin: 0; color: #c7c8d9; font-size: .9rem; }
+
+    .video-placeholder {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 17px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .video-placeholder span:first-child { color: var(--violet); }
+
+    .empty-state {
+      display: none;
+      padding: 30px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reminder-section { padding-block: 10px 84px; }
+
+    .reminder-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 42px;
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid rgba(195, 255, 113, .22);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(195, 255, 113, .1), transparent 50%),
+        var(--surface);
+    }
+
+    .reminder-panel h2 { margin: 9px 0 13px; font-size: clamp(1.8rem, 4vw, 2.55rem); line-height: 1.1; letter-spacing: -.045em; }
+    .reminder-panel p { color: var(--muted); }
+    .reminder-intro { max-width: 430px; margin: 0; }
+    .reminder-form { display: grid; align-content: center; gap: 15px; }
+    .field-label { display: block; margin-bottom: 7px; font-size: .85rem; font-weight: 700; }
+
+    .email-input {
+      width: 100%;
+      min-height: 49px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      background: #15182e;
+      color: var(--ink);
+    }
+
+    .reminder-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+
+    .option {
+      display: flex;
+      min-height: 47px;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #d5d5e5;
+      cursor: pointer;
+      font-size: .8rem;
+    }
+
+    .option:has(input:checked) { border-color: rgba(195, 255, 113, .6); background: rgba(195, 255, 113, .07); }
+    .option input { accent-color: var(--accent); }
+    .form-note { margin: 0; font-size: .78rem; }
+
+    .notice {
+      display: none;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 202, 112, .4);
+      border-radius: 10px;
+      background: rgba(255, 202, 112, .08);
+      color: #ffdfa7;
+      font-size: .85rem;
+    }
+
+    .notice.visible { display: block; }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding-block: 23px; }
+    .footer-inner p { margin: 0; }
+    .footer-inner a { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 35px; padding-block: 66px 56px; }
+      .date-card { max-width: 420px; }
+      .section { padding-block: 38px 55px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
+      .reminder-panel { grid-template-columns: 1fr; gap: 23px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .topbar { min-height: 65px; }
+      .topbar nav { gap: 14px; }
+      .topbar nav a { font-size: .8rem; }
+      .brand { font-size: .83rem; }
+      .brand-mark { width: 31px; height: 31px; }
+      .hero { padding-top: 54px; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .search-wrap { width: 100%; }
+      .track-header { align-items: flex-start; padding: 17px; }
+      .track-header h3 { font-size: 1rem; }
+      .track-header p { font-size: .78rem; }
+      .track-time { padding-top: 7px; font-size: .78rem; }
+      .talk-grid { grid-template-columns: 1fr; padding: 11px; }
+      .talk-card { padding: 17px; }
+      .reminder-options { grid-template-columns: 1fr; }
+      .option { min-height: 42px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container topbar">
+    <a class="brand" href="#" aria-label="Tag der digitalen Bildung – Startseite">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>Tag der digitalen Bildung</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#programm">Programm</a>
+      <a href="#erinnerung">Erinnerung</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" aria-labelledby="page-title">
+      <div>
+        <span class="eyebrow">Impulse für Schule von morgen</span>
+        <h1 id="page-title">Digital denken.<br><span>Gemeinsam lernen.</span></h1>
+        <p class="hero-copy">Entdecke neue Perspektiven auf KI, Unterricht und digitale Bildung. Finde deinen Vortrag und lass dich rechtzeitig an den Veranstaltungstag erinnern.</p>
+        <div class="hero-actions">
+          <a class="button" href="#programm">Programm entdecken <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#erinnerung">Erinnerung einrichten</a>
+        </div>
+      </div>
+      <aside class="date-card" aria-label="Veranstaltungsdatum">
+        <div class="date-label">Save the date</div>
+        <div class="date-number">17.</div>
+        <div class="date-month">FEBRUAR 2027</div>
+        <div class="date-meta">
+          <span><span aria-hidden="true">◷</span> Online-Veranstaltung</span>
+          <span><span aria-hidden="true">▦</span> Drei Vortragsschienen</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container section" id="programm" aria-labelledby="program-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Das Programm</span>
+          <h2 id="program-title">Finde deinen nächsten Impuls</h2>
+        </div>
+        <p>23 Vorträge rund um KI und digitale Bildung. Wähle eine Schiene oder suche nach einem Thema, das dich interessiert.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input class="search" id="talk-search" type="search" placeholder="Vortrag oder Thema suchen" aria-label="Vorträge suchen">
+        </label>
+        <span class="result-count" id="result-count" aria-live="polite">23 Vorträge</span>
+      </div>
+      <div id="tracks"></div>
+    </section>
+
+    <section class="container reminder-section" id="erinnerung" aria-labelledby="reminder-title">
+      <div class="reminder-panel">
+        <div>
+          <span class="eyebrow">Nichts verpassen</span>
+          <h2 id="reminder-title">Deine Erinnerung. Dein Postfach.</h2>
+          <p class="reminder-intro">Trage deine E-Mail-Adresse ein und wähle, wann du erinnert werden möchtest. So bleibst du für den Tag der digitalen Bildung auf dem Laufenden.</p>
+        </div>
+        <form class="reminder-form" id="reminder-form">
+          <div>
+            <label class="field-label" for="email">E-Mail-Adresse</label>
+            <input class="email-input" id="email" name="email" type="email" autocomplete="email" placeholder="name@beispiel.de" required>
+          </div>
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend class="field-label">Wann möchtest du erinnert werden?</legend>
+            <div class="reminder-options">
+              <label class="option"><input type="radio" name="reminder" value="week" checked> Eine Woche vorher</label>
+              <label class="option"><input type="radio" name="reminder" value="day"> Einen Tag vorher</label>
+              <label class="option"><input type="radio" name="reminder" value="both"> Beide Zeitpunkte</label>
+            </div>
+          </fieldset>
+          <button class="button" type="submit">Erinnerung vormerken <span aria-hidden="true">→</span></button>
+          <p class="form-note">Mit dem Vormerken wird deine Adresse hier nicht gespeichert oder versendet.</p>
+          <div class="notice" id="form-notice" role="status">Das Formular ist vorbereitet, aber der E-Mail-Versand ist noch nicht angebunden. Es wurde keine Erinnerung eingerichtet und keine E-Mail-Adresse gespeichert.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>Tag der digitalen Bildung · 17. Februar 2027</p>
+      <p>Programmdetails nach der <a href="https://nrw.edumaps.de/194509/33592/4odb0r99s4wb/pu2w00l69pai" target="_blank" rel="noreferrer">Edumaps-Übersicht</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const tracks = [
+      {
+        name: "Schiene 1",
+        time: "13:00–14:00 Uhr",
+        talks: [
+          {
+            title: "Einführung AIS.chat",
+            audience: "Alle Schulformen",
+            description: "Lerne die Grundfunktionen des KI-Chatbots AIS.chat kennen. An Beispielen erfährst du, wie sich Unterrichtsideen sammeln und Aufgaben an unterschiedliche Lernniveaus anpassen lassen. Vorkenntnisse sind nicht erforderlich."
+          },
+          {
+            title: "KI-Bilder für Unterricht und Schulleben generieren und vielseitig verwenden",
+            audience: "Grundschule, Förderschule",
+            description: "Wir zeigen, wie sich mit der bildgenerierenden KI in AIS.chat schnell und vielseitig Bilder für die Schule erstellen lassen. Auch Datenschutz und die rechtmäßige Verwendung der Bilder kommen zur Sprache."
+          },
+          {
+            title: "KI-Assistenzen für den Schulalltag entwickeln am Beispiel AIS.chat",
+            audience: "Alle Schulformen",
+            description: "Entdecke, wo KI-Assistenzen Lernende und Lehrkräfte wirksam unterstützen können. Wir sprechen über geeignete Sprachmodelle und entwickeln live eigene Assistenzen am Beispiel von AIS.chat."
+          },
+          {
+            title: "KI-generierte Lernwelten für Unterricht, individuelle Förderung und alternative Prüfungsformate",
+            audience: "Alle Schulformen",
+            description: "Erkunde begehbare 3D-Lernwelten, die mit KI für den Unterricht entstanden sind – ganz ohne VR-Brille. Der Workshop zeigt, wie Gamification Motivation und Lernerfolg stärkt und wie sich eigene Lernwelten ohne Programmierkenntnisse erstellen lassen."
+          },
+          {
+            title: "„Ich kann das!“ – Mit KI Lernen begleiten und Fortschritte sichtbar machen",
+            audience: "Alle Schulformen",
+            description: "Praxisbeispiele aus dem Unterricht zeigen, wie KI individuelle Lernbegleitung unterstützen kann: von sprachlicher Unterstützung für DaZ-Lernende über kriteriengeleitetes Feedback bis zu Gelingensnachweisen."
+          },
+          {
+            title: "KI in der Förderschule sinnvoll nutzen – Lernszenarien und Assistenten in AIS.chat",
+            audience: "Förderschule",
+            description: "Lerne, wie geführte KI-Lernumgebungen und eigene Assistenzen den Schulalltag erleichtern und das Lernen bereichern können. Im Fokus stehen Beispiele aus Förderschulen und Inklusion sowie ein bereits aktiviertes AIS.chat-Konto zum Mitmachen."
+          },
+          {
+            title: "Warum selbst – trotz KI? Was Lernen braucht, wenn KI Aufgaben übernehmen kann",
+            audience: "Lehrkräfte aller Schulformen",
+            description: "Was sollen Schüler:innen noch selbst lernen, wenn KI Aufgaben schneller lösen kann? Der Vortrag verbindet lernpsychologische Erkenntnisse mit konkreten Unterrichtsimpulsen, die eigene Denkarbeit und Selbstwirksamkeit stärken."
+          },
+          {
+            title: "KI für Lernende – Didaktische Agenten als Dialogpartner in AIS.chat",
+            audience: "Lehrkräfte aller Schulformen",
+            description: "Erfahre, wie ein didaktischer Agent in AIS.chat Lernende im Dialog durch Aufgaben führt, statt ihnen einfach die Lösung zu geben. An einem Beispiel lernst du den Aufbau nach dem KRAFT+-Modell kennen. Zum Mitprobieren brauchst du einen AIS.chat-Zugang."
+          }
+        ]
+      },
+      {
+        name: "Schiene 2",
+        time: "14:00–15:00 Uhr",
+        talks: [
+          {
+            title: "KI in der Förderschule",
+            audience: "Förderschulen",
+            description: "Ein praxisnaher Einstieg in den KI-Einsatz an Förderschulen: Wo kann KI bei Organisation, Textarbeit und sprachlicher Vereinfachung entlasten, ohne pädagogische Verantwortung zu ersetzen? Chancen, Grenzen und Datenschutz werden anhand schulischer Beispiele gemeinsam beleuchtet."
+          },
+          {
+            title: "Mit KI zum eigenen Lernspiel für die Grundschule",
+            audience: "Vorwiegend Grundschullehrkräfte",
+            description: "Aus einer Rechtschreibübung wird eine Schatzsuche: Entdecke, wie aus Unterrichtsideen digitale Lernspiele werden. Beim Vibecoding beschreibst du der KI in Alltagssprache, was Kinder im Spiel tun sollen – Programmierkenntnisse brauchst du dafür nicht."
+          },
+          {
+            title: "AIS.chat – Erstes Kennenlernen und für die eigene Schule einrichten",
+            audience: "Schulleitungen",
+            description: "Lerne AIS.chat kennen – den kostenfreien, datenschutzkonformen KI-Chatbot für Schulen – und entdecke Einsatzmöglichkeiten einschließlich KI-Assistenzen für Schulleitungen. Anschließend geht es um die Anmeldung der eigenen Schule und die Einrichtung von Zugängen."
+          },
+          {
+            title: "Lernpfade mit KI erstellen",
+            audience: "Alle Schulformen",
+            description: "Erstelle auf Grundlage analoger und digitaler Materialien Lernpfade zur Selbstkontrolle für Lerngruppen. Eine kurze Wiederholung eines erfolgreichen Prompts unterstützt den Einstieg."
+          },
+          {
+            title: "AI-Literacy in der Schule: Verstehen, Anwenden, Mitgestalten, Reflektieren",
+            audience: "Alle Schulformen",
+            description: "Wie gelingt AI-Literacy im Unterricht? Anhand der vier Perspektiven des KMK-Kompetenzrahmens lernst du praxisnahe Beispiele kennen und diskutierst, wie Schüler:innen KI bewusst, kreativ und kritisch nutzen und KI-Kompetenzen dauerhaft in Schule verankert werden können."
+          },
+          {
+            title: "KI rechtssicher nutzen",
+            audience: "Alle Schulformen",
+            description: "Datenschutz, KI-Verordnung und Urheberrecht werfen beim KI-Einsatz in der Schule konkrete Fragen auf. Der Workshop ordnet die rechtlichen Anforderungen anhand von Beispielen aus dem Schulalltag ein und bietet Raum für Austausch und praktikable Lösungen."
+          },
+          {
+            title: "Kommissarin Genau ermittelt! – Mit KI eigenen Texten auf die Spur kommen",
+            audience: "Grundschule und Sekundarstufe I (Klassen 3–6)",
+            description: "Eine altersgerecht gestaltete KI-Assistenz unterstützt Schüler:innen dabei, eigene Texte anhand ausgewählter Kriterien zu untersuchen und selbstständig weiterzuentwickeln. Entdecke, wie KI-Feedback Schreibkompetenz und Eigenständigkeit fördern kann."
+          },
+          {
+            title: "Künstliche Intelligenz – Historie, Risiken und Potenzial für Schule und Lehrerausbildung",
+            audience: "Alle Schulformen",
+            description: "Von den ersten Ideen bis zum heutigen Einsatz: Der Impulsvortrag beleuchtet die Entwicklung der KI und ihre Bedeutung für Schule und Lehrerausbildung. Im Mittelpunkt stehen digitale Urteilskraft und ein kritischer, verantwortungsvoller Umgang."
+          }
+        ]
+      },
+      {
+        name: "Schiene 3",
+        time: "15:00–16:00 Uhr",
+        talks: [
+          {
+            title: "Einführung AIS.chat",
+            audience: "Alle Schulformen",
+            description: "Lerne die Grundfunktionen des KI-Chatbots AIS.chat kennen. An Beispielen erfährst du, wie sich Unterrichtsideen sammeln und Aufgaben an unterschiedliche Lernniveaus anpassen lassen. Vorkenntnisse sind nicht erforderlich."
+          },
+          {
+            title: "AIS.chat entdecken – ein kompakter Einstieg für Lehrkräfte",
+            audience: "Lehrkräfte aller Schulformen (Anfänger:innen)",
+            description: "In 45 Minuten erhältst du einen ersten Einblick in AIS.chat und seine Möglichkeiten. Kleine Praxisbeispiele zeigen, wie KI alltägliche Aufgaben im schulischen Kontext unterstützen kann. Für das eigene Ausprobieren wird ein AIS.chat-Zugang benötigt."
+          },
+          {
+            title: "KI als Assistent und Lernbegleiter: Sprachliche Vielfalt im Unterricht meistern",
+            audience: "Lehrkräfte aller Schulformen",
+            description: "Praxisbeispiele mit AIS.chat und weiteren meist kostenfreien Tools zeigen, wie KI sprachsensiblen Fachunterricht unterstützen kann – etwa beim Erschließen von Texten, beim Hörverstehen und Schreiben sowie beim individuellen Wortschatzaufbau."
+          },
+          {
+            title: "Wenn KI alles weiß, was prüfen wir dann noch? Neue Wege zu einer kompetenzorientierten Prüfungskultur",
+            audience: "Sekundarstufen aller Schulformen",
+            description: "Wie können Prüfungen echte Kompetenzen sichtbar machen, wenn KI verfügbar ist? Der Impuls zeigt, wie Prüfungsformate Kreativität, kritisches Denken, Kommunikation und Kollaboration erfassen können, und lädt dazu ein, die eigene Prüfungspraxis weiterzuentwickeln."
+          },
+          {
+            title: "Vibecoding für alle – passgenaue Web-Apps für Förderschule und Inklusion bauen",
+            audience: "Förderschule, Inklusion",
+            description: "Mit Vibecoding beschreibst du einer KI in Alltagssprache, was eine Lern-App können soll. Entdecke Beispiele für barrierearme Werkzeuge und erfahre, wie sich kleine Web-Apps mit AIS.chat ohne Programmierkenntnisse erstellen und datenschutzkonform bereitstellen lassen."
+          },
+          {
+            title: "Klingt plausibel. Stimmt das auch? – Kalibrierte Skepsis im Umgang mit KI",
+            audience: "Lehrkräfte aller Schulformen",
+            description: "KI-Antworten können überzeugend klingen und trotzdem falsch sein. Der Vortrag zeigt, wie Fachwissen, Metakognition und Urteilskompetenz Schüler:innen dabei helfen, KI-Ergebnisse passend zur Situation zu prüfen und begründet zu nutzen."
+          },
+          {
+            title: "Vibecoding – Tools für den Lehrer:innen-Alltag mit KI erstellen",
+            audience: "Alle Schulformen",
+            description: "Aus einer Idee wird eine kleine Web-App für den Unterricht: Beschreibe der KI, was dein Tool können soll, probiere es aus und verbessere es Schritt für Schritt. Du brauchst keine Programmierkenntnisse und nimmst Ideen für dein erstes eigenes Tool mit."
+          }
+        ]
+      }
+    ];
+
+    const tracksContainer = document.querySelector("#tracks");
+    const searchInput = document.querySelector("#talk-search");
+    const resultCount = document.querySelector("#result-count");
+    const totalTalks = tracks.reduce((total, track) => total + track.talks.length, 0);
+
+    function renderTracks(query = "") {
+      const normalizedQuery = query.trim().toLocaleLowerCase("de");
+      let visibleTalks = 0;
+      tracksContainer.replaceChildren();
+
+      tracks.forEach((track, trackIndex) => {
+        const matchingTalks = track.talks.filter((talk) => {
+          const searchableText = `${talk.title} ${talk.audience} ${talk.description}`.toLocaleLowerCase("de");
+          return searchableText.includes(normalizedQuery);
+        });
+
+        if (matchingTalks.length === 0) return;
+        visibleTalks += matchingTalks.length;
+
+        const section = document.createElement("section");
+        section.className = "track";
+        section.setAttribute("aria-labelledby", `track-title-${trackIndex}`);
+
+        const header = document.createElement("header");
+        header.className = "track-header";
+        const trackTitle = document.createElement("div");
+        trackTitle.className = "track-title";
+        const trackNumber = document.createElement("span");
+        trackNumber.className = "track-number";
+        trackNumber.setAttribute("aria-hidden", "true");
+        trackNumber.textContent = String(trackIndex + 1);
+        const trackDetails = document.createElement("div");
+        const heading = document.createElement("h3");
+        heading.id = `track-title-${trackIndex}`;
+        heading.textContent = track.name;
+        const count = document.createElement("p");
+        count.textContent = `${matchingTalks.length} ${matchingTalks.length === 1 ? "Vortrag" : "Vorträge"}`;
+        trackDetails.append(heading, count);
+        trackTitle.append(trackNumber, trackDetails);
+        const time = document.createElement("span");
+        time.className = "track-time";
+        time.textContent = track.time;
+        header.append(trackTitle, time);
+
+        const grid = document.createElement("div");
+        grid.className = "talk-grid";
+
+        matchingTalks.forEach((talk) => {
+          const card = document.createElement("article");
+          card.className = "talk-card";
+
+          const title = document.createElement("h4");
+          title.textContent = talk.title;
+          const audience = document.createElement("span");
+          audience.className = "audience";
+          audience.textContent = talk.audience;
+          const description = document.createElement("p");
+          description.className = "talk-description";
+          description.textContent = talk.description;
+          const video = document.createElement("div");
+          video.className = "video-placeholder";
+          const videoIcon = document.createElement("span");
+          videoIcon.setAttribute("aria-hidden", "true");
+          videoIcon.textContent = "◉";
+          const videoText = document.createElement("span");
+          videoText.textContent = "Videokonferenzlink folgt";
+          video.append(videoIcon, videoText);
+
+          card.append(title, audience, description, video);
+          grid.append(card);
+        });
+
+        section.append(header, grid);
+        tracksContainer.append(section);
+      });
+
+      resultCount.textContent = `${visibleTalks} von ${totalTalks} Vorträgen`;
+      if (visibleTalks === 0) {
+        const emptyState = document.createElement("p");
+        emptyState.className = "empty-state";
+        emptyState.style.display = "block";
+        emptyState.textContent = "Keine Vorträge zu dieser Suche gefunden. Probiere einen anderen Begriff.";
+        tracksContainer.append(emptyState);
+      }
+    }
+
+    searchInput.addEventListener("input", (event) => renderTracks(event.target.value));
+    renderTracks();
+
+    document.querySelector("#reminder-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#form-notice").classList.add("visible");
+    });
+  </script>
+</body>
+</html>
